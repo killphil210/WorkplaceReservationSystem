@@ -102,7 +102,7 @@ namespace WorkplaceReservationSystem.ViewModels
             };                
         }
 
-    private void InitializeViewModels()
+        private void InitializeViewModels()
         {
             ReservationViewModel = new ReservationViewModel(this, _reservationService, _userService, _workspaceService);
             WorkspaceViewModel = new WorkspaceViewModel(this, _workspaceService, _reservationService, _userService);

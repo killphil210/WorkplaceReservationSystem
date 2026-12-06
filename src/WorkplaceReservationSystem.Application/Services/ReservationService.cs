@@ -23,8 +23,7 @@ namespace WorkplaceReservationSystem.Application.Services
 
         public ValidationResult UpdateReservation(Reservation updatedDraft)
         {
-            ValidationResult result = new ValidationResult();
-            result = ValidateReservation(updatedDraft);
+            ValidationResult result = ValidateWorkplaceAvailability(updatedDraft, updatedDraft.WorkplaceId);
 
             if(!result.IsValid)
             {

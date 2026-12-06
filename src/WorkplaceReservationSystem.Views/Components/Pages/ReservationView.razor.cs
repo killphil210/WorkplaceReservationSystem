@@ -12,7 +12,8 @@ namespace WorkplaceReservationSystem.Views.Components.Pages
 
         public void OnReservationDraftChanged()
         {
-            DataContext.UpdateAvailableWorkplacesCommand.Execute(null);
+            DataContext.RefreshConflictStateCommand.Execute(null);
+            DataContext.UpdateAvailableWorkplacesCommand.Execute(null);            
         }
 
         public void OnReservationEntryAction((ReservationAction.ActionType actionType, int reservationId) action)

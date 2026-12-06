@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkplaceReservationSystem.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkplaceReservationSystem.Application-dev", "WorkplaceReservationSystem.Application\WorkplaceReservationSystem.Application-dev.csproj", "{F37B0FC1-B2C9-C68A-411A-19357F5A4604}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkplaceReservationSystem.Tests", "WorkplaceReservationSystem.Tests\WorkplaceReservationSystem.Tests.csproj", "{A177E3FD-9DEC-468F-AA94-303EDD357F54}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,10 @@ Global
 		{F37B0FC1-B2C9-C68A-411A-19357F5A4604}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F37B0FC1-B2C9-C68A-411A-19357F5A4604}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F37B0FC1-B2C9-C68A-411A-19357F5A4604}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A177E3FD-9DEC-468F-AA94-303EDD357F54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A177E3FD-9DEC-468F-AA94-303EDD357F54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A177E3FD-9DEC-468F-AA94-303EDD357F54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A177E3FD-9DEC-468F-AA94-303EDD357F54}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

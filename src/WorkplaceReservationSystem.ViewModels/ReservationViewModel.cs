@@ -22,6 +22,7 @@ namespace WorkplaceReservationSystem.ViewModels
         public ReservationService ReservationService { get; }
 
         public bool IsEditMode { get; set; } = false;
+        public bool HasConflict { get; set; }
 
         public UserService UserService { get; }
 
@@ -40,6 +41,7 @@ namespace WorkplaceReservationSystem.ViewModels
         public ICommand StartEditingReservationCommand { get; set; }
         public ICommand SaveEditedReservationCommand { get; set; }
         public ICommand CancelEditingReservationCommand { get; set; }
+        public ICommand RefreshConflictStateCommand { get; set; }
         public ICommand DeleteReservationCommand { get; set; }
         #endregion
 
@@ -71,7 +73,8 @@ namespace WorkplaceReservationSystem.ViewModels
         {
             MainViewModel.ReservationDraft = ReservationService.GetReservationById(reservationId).Copy(); 
             IsEditMode = true;
-            MainViewModel.Update();             
+            RefreshConflictState();
+            MainViewModel.Update();
         }
 
         public void SaveEditedReservation()
@@ -84,7 +87,7 @@ namespace WorkplaceReservationSystem.ViewModels
 
         public bool CanExecuteSaveEditedReservation()
         {
-            return MainViewModel.ReservationDraft.IsComplete && MainViewModel.AvailableWorkplaces.Contains(MainViewModel.ReservationDraft.WorkplaceId);
+            return MainViewModel.ReservationDraft.IsComplete && !HasConflict;
         }
 
         public void CancelEditingReservation()
@@ -99,16 +102,28 @@ namespace WorkplaceReservationSystem.ViewModels
             ReservationService.DeleteReservation(reservationId);
             MainViewModel.Update();
         }
-        
-    
+
+        public void RefreshConflictState()
+        {
+            if (!IsEditMode)
+            {
+                HasConflict = false;
+                return;
+            }
+
+            HasConflict = ReservationService.GetConflictingReservation(MainViewModel.ReservationDraft, MainViewModel.ReservationDraft.WorkplaceId) != null;
+        }
+
+
         private void InitializeCommands()
         {
             UpdateAvailableWorkplacesCommand = new RelayCommand(UpdateAvailableWorkplaces);
             TryCreateReservationCommand = new RelayCommand(TryCreateReservation, CanExecuteTryCreateReservation);
             StartEditingReservationCommand = new RelayCommand<int>(StartEditingReservation);
-            SaveEditedReservationCommand = new RelayCommand(SaveEditedReservation);
+            SaveEditedReservationCommand = new RelayCommand(SaveEditedReservation, CanExecuteSaveEditedReservation);
             CancelEditingReservationCommand = new RelayCommand(CancelEditingReservation);
             DeleteReservationCommand = new RelayCommand<int>(DeleteReservation);
+            RefreshConflictStateCommand = new RelayCommand(RefreshConflictState);
         }
     }
 }
